@@ -1,4 +1,4 @@
-# support for in/out `reg ptr` arguments (update in-place)
+# support for `reg ptr` arguments in exported function
 
 ## Goal
 
