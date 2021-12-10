@@ -76,5 +76,5 @@ require "sha3.jazz" as sha3
 require "hmac.jinc" as hmac_sha3 where param HASLEN = 256, ....., param fn hash_finish = sha3.finish
 ```
 
-... impact on extraction: code should be extracted in a parametrised module... 
+But such an extension appears to have a bigger impact on the extraction into EC: module's code should be extracted into EC in a parametrised module (whose module type collects signatures for the procedural parameters). During instantiation, a module should be created 'on-the-fly' to be passed to the parametric module (it should be reasonable to enforce fully instantiation of the procedural parameters, otherwise one should deal with yet another parametric module...).
 
