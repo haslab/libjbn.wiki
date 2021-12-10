@@ -16,6 +16,8 @@ But such a workaround has several drawbacks:
 
 A closely related feature is a namespace mechanism for Jasmin -- the current proposal shall be adjusted/merged with such a mechanism.
 
+Overall, this feature request affects the Jasmin loader and the extraction mechanism into EC. It appears to have no (or little) impact on the certified part of the compiler.
+
 ## Feature proposal
 
 We split the parameterised import mechanism in different elementary features.
