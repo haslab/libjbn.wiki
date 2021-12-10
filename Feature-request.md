@@ -47,7 +47,7 @@ ISSUE: it does not seems to make sense to qualify exported declarations, but tha
 
 ### Non-`int` parameters
 
-In Jasmin parameters are restricted to `inline int`s. But it seems to make sense to generalise those to other datatypes. Again, the direct motivation is the library of bignums, where some functions assume the existence of some global variables such as the prime used in modular operations. It is conceivable that Jasmin could accept parameters such as:
+In Jasmin parameters are restricted to `inline int`s. But it seems to make sense to generalise those to other datatypes, that would be instantiable with global variables. Again, the direct motivation is the library of bignums, where some functions assume the existence of some global variables such as the prime used in modular operations. It is conceivable that Jasmin could accept parameters such as:
 ```
 param int NLIMBS;
 param u64[NLIMBS] P;
@@ -58,7 +58,7 @@ u64[7] glob_p = { ... };
 require "bn_generic_modular.jinc" as bn where param NLIMBS = 7, param P = glob_p
 ```
 
-Again, upon extraction to EC, these would be operators that would be instantiated to the concrete values.
+Again, upon extraction to EC, these would be operators that would be instantiated to concrete values during cloning.
 
 ### Procedural parameters
 
@@ -78,5 +78,5 @@ require "sha3.jazz" as sha3
 require "hmac.jinc" as hmac_sha3 where param HASLEN = 256, ....., param fn hash_finish = sha3.finish
 ```
 
-But such an extension appears to have a bigger impact on the extraction into EC: module's code should be extracted into EC in a parametrised module (whose module type collects signatures for the procedural parameters). During instantiation, a module should be created 'on-the-fly' to be passed to the parametric module (it should be reasonable to enforce fully instantiation of the procedural parameters, otherwise one should deal with yet another parametric module...).
+But such an extension appears to have a bigger impact on the extraction into EC: module's code should be extracted into EC in a parametrised module (whose module type collects signatures for the procedural parameters). During instantiation, a module should be created 'on-the-fly' to be passed to the parametric module (it should be reasonable to enforce fully instantiation of the procedural parameters, otherwise one should deal with yet another parametric module...). In the end, the increased complexity seems an invitation to consider this feature only after implementing the other ones! 
 
