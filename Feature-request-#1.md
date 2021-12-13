@@ -35,12 +35,12 @@ The qualified import could also be used to allow a fully backward compatible sol
 
 An example:
 ```
-require "bn_generic.jinc" as bn where param NLIMBS = 7
+require "bn_generic.jinc" as bn where NLIMBS = 7
 ```
 
 And possibly also:
 ```
-require "bn_generic.jinc" as bn2 where param NLIMBS = 14
+require "bn_generic.jinc" as bn2 where NLIMBS = 14
 ```
 
 ISSUE: it does not seems to make sense to qualify exported declarations, but that would preclude multiple instantiations in the presence of exported declarations. It does not seems to be critical, as we can always do the exported declarations later, but one can also adopt some sort of name-mangling to translate the exported definitions (e.g. use the prefix `bn_` instead of `bn.` for exported functions...).
@@ -55,7 +55,7 @@ param u64[NLIMBS] P;
 And then allow the import
 ```
 u64[7] glob_p = { ... };
-require "bn_generic_modular.jinc" as bn where param NLIMBS = 7, param P = glob_p
+require "bn_generic_modular.jinc" as bn where NLIMBS = 7, P = glob_p
 ```
 
 Again, upon extraction to EC, these would be operators that would be instantiated to concrete values during cloning.
@@ -75,7 +75,7 @@ param fn hash_finish(reg ptr u64[HASHCTXT] ctxt, reg ptr u64[HASHLEN]) -> reg pt
 Again, during import, these parameters could be instantiated
 ```
 require "sha3.jazz" as sha3
-require "hmac.jinc" as hmac_sha3 where param HASLEN = 256, ....., param fn hash_finish = sha3.finish
+require "hmac.jinc" as hmac_sha3 where HASLEN = 256, ....., hash_finish = sha3.finish
 ```
 
 But such an extension appears to have a bigger impact on the extraction into EC: module's code should be extracted into EC in a parametrised module (whose module type collects signatures for the procedural parameters). During instantiation, a module should be created 'on-the-fly' to be passed to the parametric module (it should be reasonable to enforce fully instantiation of the procedural parameters, otherwise one should deal with yet another parametric module...). In the end, the increased complexity seems an invitation to consider this feature only after implementing the other ones! 
