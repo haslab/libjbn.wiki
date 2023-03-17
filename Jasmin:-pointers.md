@@ -9,6 +9,7 @@ Tiago's thesis:
 * https://www.johndcook.com/blog/2019/05/11/elliptic-curve-p-384/
 * https://eprint.iacr.org/2015/1060
 * https://joostrenes.nl/talks/complete.pdf
+* http://sbseg2016.ic.uff.br/pt/files/anais/completos/ST4-1.pdf
 * http://koclab.cs.ucsb.edu/teaching/ecc/eccPapers/WeierstrassHW.pdf
 * https://soatok.blog/2022/05/19/guidance-for-choosing-an-elliptic-curve-signature-algorithm-in-2022/
 
