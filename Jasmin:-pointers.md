@@ -12,6 +12,7 @@ Tiago's thesis:
 * http://sbseg2016.ic.uff.br/pt/files/anais/completos/ST4-1.pdf
 * http://koclab.cs.ucsb.edu/teaching/ecc/eccPapers/WeierstrassHW.pdf
 * https://soatok.blog/2022/05/19/guidance-for-choosing-an-elliptic-curve-signature-algorithm-in-2022/
+* https://www.esat.kuleuven.be/cosic/publications/article-2293.pdf
 
 Bibliotecas:
 * https://github.com/awslabs/aws-lc
