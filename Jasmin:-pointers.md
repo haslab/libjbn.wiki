@@ -6,6 +6,7 @@ Tiago's thesis:
 
 ## P384
 
+* https://crypto.stanford.edu/pbc/notes/elliptic/
 * https://www.johndcook.com/blog/2019/05/11/elliptic-curve-p-384/
 * https://eprint.iacr.org/2015/1060
 * https://joostrenes.nl/talks/complete.pdf
